@@ -18,7 +18,7 @@ official_web/
 ## 上线前必做（TODO）
 
 1. **替换域名**：`index.html` 中的 canonical / og:url / og:image、`robots.txt` 的 Sitemap、`sitemap.xml` 的 `<loc>`，目前均为占位 `https://fences.sooboo.top/`。
-2. **放置安装包**：创建 `official_web/download/` 目录，放入 `SooBooFences-Setup-<版本>.exe`（`installer/build.ps1` 产物），文件名与 `index.html` 下载按钮 href 一致；版本更新后同步改 href。
+2. **安装包分发**：免费下载按钮已指向 GitHub Release（`releases/latest` 自动跳最新版），安装包由主仓库 `npm run release -- <版本>` 脚本自动上传，无需在官网仓库放置文件。
 3. **提交搜索引擎**：Google Search Console / Bing Webmaster / 百度站长平台提交 sitemap。
 4. （可选）如启用 ICP 备案，在 footer 加备案号。
 
