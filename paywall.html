@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>升级 PRO</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: #f5f6f8;
+        color: #1a1a1a;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .header h1 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: 0.5px;
+      }
+      .header h1 span {
+        color: #3c7ebb;
+      }
+      .header p {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #8a8f98;
+        letter-spacing: 0.3px;
+      }
+      .main {
+        display: flex;
+        gap: 28px;
+        align-items: stretch;
+        max-width: 780px;
+        width: 100%;
+      }
+      /* 左侧二维码卡片 */
+      .qr-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px 20px 18px;
+        width: 260px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+        border: 1px solid #eef0f3;
+      }
+      .qr-card .qr-wrap {
+        background: #fff;
+        border-radius: 12px;
+        padding: 8px;
+        border: 1px solid #f0f2f5;
+      }
+      .qr-card img {
+        width: 180px;
+        height: 180px;
+        display: block;
+        border-radius: 8px;
+      }
+      .qr-card .tip {
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: #5a6470;
+        background: #f0f4f8;
+        border-radius: 20px;
+        padding: 6px 14px;
+        letter-spacing: 0.2px;
+      }
+      .qr-card .tip strong {
+        color: #3c7ebb;
+        font-weight: 600;
+      }
+      .qr-card .sub {
+        margin-top: 10px;
+        font-size: 11.5px;
+        color: #a0a7b3;
+      }
+      /* 右侧价格区 */
+      .price-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .price-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1.5px solid #eef0f3;
+        transition: all 0.18s ease;
+        cursor: default;
+        position: relative;
+        overflow: hidden;
+      }
+      .price-card:hover {
+        border-color: #c8d8ea;
+        box-shadow: 0 4px 12px rgba(60, 126, 187, 0.08);
+        transform: translateY(-1px);
+      }
+      .price-card.recommended {
+        border-color: #3c7ebb;
+        background: linear-gradient(135deg, #f8fbff 0%, #fff 100%);
+        box-shadow: 0 4px 16px rgba(60, 126, 187, 0.12);
+      }
+      .price-card.recommended::after {
+        content: "推荐";
+        position: absolute;
+        top: 8px;
+        right: -22px;
+        background: #3c7ebb;
+        color: #fff;
+        font-size: 10px;
+        padding: 2px 24px;
+        transform: rotate(35deg);
+        letter-spacing: 1px;
+      }
+      .price-card.permanent {
+        border-color: #e8a838;
+        background: linear-gradient(135deg, #fffcf0 0%, #fff 100%);
+      }
+      .price-card.permanent:hover {
+        border-color: #e8a838;
+        box-shadow: 0 4px 12px rgba(232, 168, 56, 0.15);
+      }
+      .price-card .left {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .price-card .name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+      .price-card .period {
+        font-size: 11.5px;
+        color: #8a8f98;
+      }
+      .price-card .right {
+        text-align: right;
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+      }
+      .price-card .price {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a1a1a;
+        letter-spacing: -0.5px;
+      }
+      .price-card.recommended .price {
+        color: #3c7ebb;
+      }
+      .price-card.permanent .price {
+        color: #c47f0a;
+      }
+      .price-card .unit {
+        font-size: 11.5px;
+        color: #8a8f98;
+        font-weight: 400;
+      }
+      .price-card .yuan {
+        font-size: 12px;
+        font-weight: 600;
+        color: inherit;
+        opacity: 0.9;
+      }
+      /* 底部 */
+      .footer {
+        margin-top: 20px;
+        font-size: 11px;
+        color: #b0b7c3;
+        text-align: center;
+        letter-spacing: 0.2px;
+      }
+      @media (max-width: 600px) {
+        .main {
+          flex-direction: column;
+        }
+        .qr-card {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>升级 <span>PRO</span> · 解锁完整体验</h1>
+      <p>无限选区 · 主题自由 · 持续更新</p>
+    </div>
+
+    <div class="main">
+      <!-- 左侧二维码 -->
+      <div class="qr-card">
+        <div class="qr-wrap">
+          <img
+            id="qrImg"
+            src="assets/wechat-qr.png"
+            alt="客服微信二维码"
+            onerror="
+              this.style.display = 'none';
+              document.getElementById('qrFallback').style.display = 'block';
+            "
+          />
+          <div
+            id="qrFallback"
+            style="
+              display: none;
+              width: 180px;
+              height: 180px;
+              background: #f5f6f8;
+              border-radius: 8px;
+              display: none;
+              align-items: center;
+              justify-content: center;
+              color: #999;
+              font-size: 12px;
+              text-align: center;
+              line-height: 1.6;
+            "
+          >
+            二维码加载失败<br />请联系客服
+          </div>
+        </div>
+        <div class="tip">添加好友请备注：<strong>PRO</strong></div>
+        <div class="sub">扫码联系客服 · 快速开通</div>
+      </div>
+
+      <!-- 右侧价格 -->
+      <div class="price-area">
+        <div class="price-card">
+          <div class="left">
+            <div class="name">月度版</div>
+            <div class="period">灵活按月 · 随用随开</div>
+          </div>
+          <div class="right">
+            <span class="price"><span class="yuan">¥</span>2.8</span>
+            <span class="unit">元 / 一月</span>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="left">
+            <div class="name">季度版</div>
+            <div class="period">季度优选 · 省心之选</div>
+          </div>
+          <div class="right">
+            <span class="price"><span class="yuan">¥</span>6.8</span>
+            <span class="unit">元 / 一季</span>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <div class="left">
+            <div class="name">年度版</div>
+            <div class="period">一年畅享 · 超值之选</div>
+          </div>
+          <div class="right">
+            <span class="price"><span class="yuan">¥</span>18.8</span>
+            <span class="unit">元 / 一年</span>
+          </div>
+        </div>
+
+        <div class="price-card recommended">
+          <div class="left">
+            <div class="name">三年版</div>
+            <div class="period">长期陪伴 · 更划算</div>
+          </div>
+          <div class="right">
+            <span class="price"><span class="yuan">¥</span>38.8</span>
+            <span class="unit">元 / 三年</span>
+          </div>
+        </div>
+
+        <div class="price-card permanent recommended">
+          <div class="left">
+            <div class="name">永久版</div>
+            <div class="period">一次付费 · 终身使用</div>
+          </div>
+          <div class="right">
+            <span class="price"><span class="yuan">¥</span>88.8</span>
+            <span class="unit">元 / 永久</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      暂不支持在线支付，请扫码添加客服，发送你的登录邮箱和想开通的套餐
+    </div>
+  </body>
+</html>

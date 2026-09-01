@@ -1,563 +1,1107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- ===================== SEO 基础 ===================== -->
-  <title>SooBoo Fences - Windows 桌面图标整理工具 | 桌面分区 Fence 选区管理</title>
-  <meta name="description" content="SooBoo Fences 是一款 Windows 桌面图标整理工具：创建桌面分区（Fence 选区）归类图标，Win+空格 一键浮现，文件零移动更安全，主题透明度自由定制。免费版支持 2 个选区，PRO 解锁无限选区与主题保存，支持 Windows 10/11。" />
-  <meta name="keywords" content="桌面整理,桌面图标管理,Fence,桌面分区,Windows 桌面工具,图标归类,桌面美化,Sooboo Fences,SooBoo Fences" />
-  <meta name="author" content="Sooboo" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#3c7ebb" />
-  <!-- TODO: 站点正式域名确定后替换下方 canonical 与 og:url -->
-  <link rel="canonical" href="https://fences.sooboo.top/" />
+    <!-- ===================== SEO 基础 ===================== -->
+    <title>
+      SooBoo Fences - Windows 桌面图标整理工具 | 桌面分区 Fence 选区管理
+    </title>
+    <meta
+      name="description"
+      content="SooBoo Fences 是一款 Windows 桌面图标整理工具：创建桌面分区（Fence 选区）归类图标，Win+空格 一键浮现，文件零移动更安全，主题透明度自由定制。免费版支持 2 个选区，PRO 解锁无限选区与主题保存，支持 Windows 10/11。"
+    />
+    <meta
+      name="keywords"
+      content="桌面整理,桌面图标管理,Fence,桌面分区,Windows 桌面工具,图标归类,桌面美化,Sooboo Fences,SooBoo Fences"
+    />
+    <meta name="author" content="Sooboo" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#3c7ebb" />
+    <!-- TODO: 站点正式域名确定后替换下方 canonical 与 og:url -->
+    <link rel="canonical" href="https://fences.sooboo.top/" />
 
-  <!-- Open Graph（微信/QQ/微博分享卡片） -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="SooBoo Fences" />
-  <meta property="og:title" content="SooBoo Fences - Windows 桌面图标整理工具" />
-  <meta property="og:description" content="桌面分区收纳 · Win+空格一键浮现 · 文件零移动更安全 · 主题自由定制。免费版支持 2 个选区。" />
-  <meta property="og:url" content="https://fences.sooboo.top/" />
-  <meta property="og:image" content="https://fences.sooboo.top/assets/icon.png" />
-  <meta property="og:locale" content="zh_CN" />
+    <!-- Open Graph（微信/QQ/微博分享卡片） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SooBoo Fences" />
+    <meta
+      property="og:title"
+      content="SooBoo Fences - Windows 桌面图标整理工具"
+    />
+    <meta
+      property="og:description"
+      content="桌面分区收纳 · Win+空格一键浮现 · 文件零移动更安全 · 主题自由定制。免费版支持 2 个选区。"
+    />
+    <meta property="og:url" content="https://fences.sooboo.top/" />
+    <meta
+      property="og:image"
+      content="https://fences.sooboo.top/assets/icon.png"
+    />
+    <meta property="og:locale" content="zh_CN" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="SooBoo Fences - Windows 桌面图标整理工具" />
-  <meta name="twitter:description" content="桌面分区收纳 · Win+空格一键浮现 · 文件零移动更安全。" />
-  <meta name="twitter:image" content="https://fences.sooboo.top/assets/icon.png" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="SooBoo Fences - Windows 桌面图标整理工具"
+    />
+    <meta
+      name="twitter:description"
+      content="桌面分区收纳 · Win+空格一键浮现 · 文件零移动更安全。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://fences.sooboo.top/assets/icon.png"
+    />
 
-  <link rel="icon" type="image/png" href="assets/icon.png" />
-  <link rel="apple-touch-icon" href="assets/icon.png" />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <link rel="apple-touch-icon" href="assets/icon.png" />
 
-  <!-- ===================== 结构化数据（搜索引擎 + AI 引擎共用） ===================== -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "SooBoo Fences",
-    "alternateName": "SoobooFences",
-    "operatingSystem": "Windows 10, Windows 11",
-    "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "1.0.0",
-    "description": "Windows 桌面图标整理工具：通过桌面分区（Fence 选区）归类图标，Win+空格一键浮现全部选区，文件保持原位零移动，主题透明度自由定制。免费版支持 2 个选区。",
-    "featureList": "桌面分区收纳,Win+Space 一键浮现,文件零移动,主题自定义,多屏与高DPI支持,开机自启",
-    "offers": [
-      { "@type": "Offer", "name": "免费版", "price": "0", "priceCurrency": "CNY", "description": "支持 2 个桌面选区" },
-      { "@type": "Offer", "name": "PRO 月度版", "price": "2.80", "priceCurrency": "CNY" },
-      { "@type": "Offer", "name": "PRO 季度版", "price": "6.80", "priceCurrency": "CNY" },
-      { "@type": "Offer", "name": "PRO 年度版", "price": "18.80", "priceCurrency": "CNY" },
-      { "@type": "Offer", "name": "PRO 三年版", "price": "38.80", "priceCurrency": "CNY" },
-      { "@type": "Offer", "name": "PRO 永久版", "price": "88.80", "priceCurrency": "CNY" }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "SooBoo Fences 官网",
-    "url": "https://fences.sooboo.top/",
-    "inLanguage": "zh-CN",
-    "publisher": { "@type": "Organization", "name": "Sooboo", "url": "https://fences.sooboo.top/" }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    <!-- ===================== 结构化数据（搜索引擎 + AI 引擎共用） ===================== -->
+    <script type="application/ld+json">
       {
-        "@type": "Question",
-        "name": "SooBoo Fences 会移动我的桌面文件吗？",
-        "acceptedAnswer": { "@type": "Answer", "text": "不会。文件始终保留在桌面原路径，零移动、零风险；收进选区后仅临时隐藏桌面原图标，移出或删除选区时自动还原。" }
-      },
-      {
-        "@type": "Question",
-        "name": "SooBoo Fences 免费版和 PRO 版有什么区别？",
-        "acceptedAnswer": { "@type": "Answer", "text": "免费版支持创建 2 个桌面选区；PRO 版解锁无限选区与主题配置保存，定价为月度 2.8 元、季度 6.8 元、年度 18.8 元、三年 38.8 元、永久 88.8 元。" }
-      },
-      {
-        "@type": "Question",
-        "name": "SooBoo Fences 支持哪些 Windows 版本？",
-        "acceptedAnswer": { "@type": "Answer", "text": "支持 Windows 10 与 Windows 11，原生适配多显示器与 100%-200% 高分屏（PerMonitorV2 DPI）。" }
-      },
-      {
-        "@type": "Question",
-        "name": "Win+空格 一键浮现是什么功能？",
-        "acceptedAnswer": { "@type": "Answer", "text": "按住 Win 键再按空格，所有桌面选区会立即浮现在所有应用窗口之上，方便快速查看桌面内容；松开按键自动沉回桌面。" }
-      },
-      {
-        "@type": "Question",
-        "name": "如何购买开通 PRO？",
-        "acceptedAnswer": { "@type": "Answer", "text": "在应用内或官网扫码添加客服微信（备注 PRO），发送登录邮箱与想开通的套餐即可快速开通。" }
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SooBoo Fences",
+        "alternateName": "SoobooFences",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "1.0.0",
+        "description": "Windows 桌面图标整理工具：通过桌面分区（Fence 选区）归类图标，Win+空格一键浮现全部选区，文件保持原位零移动，主题透明度自由定制。免费版支持 2 个选区。",
+        "featureList": "桌面分区收纳,Win+Space 一键浮现,文件零移动,主题自定义,多屏与高DPI支持,开机自启",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "免费版",
+            "price": "0",
+            "priceCurrency": "CNY",
+            "description": "支持 2 个桌面选区"
+          },
+          {
+            "@type": "Offer",
+            "name": "PRO 月度版",
+            "price": "2.80",
+            "priceCurrency": "CNY"
+          },
+          {
+            "@type": "Offer",
+            "name": "PRO 季度版",
+            "price": "6.80",
+            "priceCurrency": "CNY"
+          },
+          {
+            "@type": "Offer",
+            "name": "PRO 年度版",
+            "price": "18.80",
+            "priceCurrency": "CNY"
+          },
+          {
+            "@type": "Offer",
+            "name": "PRO 三年版",
+            "price": "38.80",
+            "priceCurrency": "CNY"
+          },
+          {
+            "@type": "Offer",
+            "name": "PRO 永久版",
+            "price": "88.80",
+            "priceCurrency": "CNY"
+          }
+        ]
       }
-    ]
-  }
-  </script>
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "SooBoo Fences 官网",
+        "url": "https://fences.sooboo.top/",
+        "inLanguage": "zh-CN",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Sooboo",
+          "url": "https://fences.sooboo.top/"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "SooBoo Fences 会移动我的桌面文件吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。文件始终保留在桌面原路径，零移动、零风险；收进选区后仅临时隐藏桌面原图标，移出或删除选区时自动还原。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "SooBoo Fences 免费版和 PRO 版有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "免费版支持创建 2 个桌面选区；PRO 版解锁无限选区与主题配置保存，定价为月度 2.8 元、季度 6.8 元、年度 18.8 元、三年 38.8 元、永久 88.8 元。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "SooBoo Fences 支持哪些 Windows 版本？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持 Windows 10 与 Windows 11，原生适配多显示器与 100%-200% 高分屏（PerMonitorV2 DPI）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Win+空格 一键浮现是什么功能？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "按住 Win 键再按空格，所有桌面选区会立即浮现在所有应用窗口之上，方便快速查看桌面内容；松开按键自动沉回桌面。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何购买开通 PRO？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在应用内或官网扫码添加客服微信（备注 PRO），发送登录邮箱与想开通的套餐即可快速开通。"
+            }
+          }
+        ]
+      }
+    </script>
 
-  <style>
-    :root {
-      --brand: #3c7ebb;
-      --brand-dark: #2e6ba3;
-      --brand-light: #f0f4f8;
-      --text: #1a1a1a;
-      --text-sub: #5a6470;
-      --text-muted: #8a8f98;
-      --bg: #ffffff;
-      --bg-soft: #f5f6f8;
-      --border: #eef0f3;
-      --gold: #e8a838;
-      --radius: 14px;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    <style>
+      :root {
+        --brand: #3c7ebb;
+        --brand-dark: #2e6ba3;
+        --brand-light: #f0f4f8;
+        --text: #1a1a1a;
+        --text-sub: #5a6470;
+        --text-muted: #8a8f98;
+        --bg: #ffffff;
+        --bg-soft: #f5f6f8;
+        --border: #eef0f3;
+        --gold: #e8a838;
+        --radius: 14px;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+      }
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
 
-    /* ---------- 导航 ---------- */
-    .nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px;
-    }
-    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
-    .nav-logo img { width: 28px; height: 28px; border-radius: 6px; }
-    .nav-logo em { font-style: normal; color: var(--brand); }
-    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; color: var(--text-sub); }
-    .nav-links a:hover { color: var(--brand); }
-    .btn {
-      display: inline-block; padding: 9px 22px; border-radius: 8px;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-      transition: all .18s ease; border: none;
-    }
-    .btn-primary { background: var(--brand); color: #fff; }
-    .btn-primary:hover { background: var(--brand-dark); transform: translateY(-1px); }
-    .btn-ghost { background: transparent; color: var(--brand); border: 1.5px solid var(--brand); }
-    .btn-ghost:hover { background: var(--brand-light); }
-    .btn-lg { padding: 13px 32px; font-size: 15px; border-radius: 10px; }
+      /* ---------- 导航 ---------- */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 17px;
+      }
+      .nav-logo img {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+      }
+      .nav-logo em {
+        font-style: normal;
+        color: var(--brand);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 14px;
+        color: var(--text-sub);
+      }
+      .nav-links a:hover {
+        color: var(--brand);
+      }
+      .btn {
+        display: inline-block;
+        padding: 9px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        border: none;
+      }
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--brand-dark);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--brand);
+        border: 1.5px solid var(--brand);
+      }
+      .btn-ghost:hover {
+        background: var(--brand-light);
+      }
+      .btn-lg {
+        padding: 13px 32px;
+        font-size: 15px;
+        border-radius: 10px;
+      }
 
-    /* ---------- Hero ---------- */
-    .hero { padding: 84px 0 64px; background: linear-gradient(180deg, #f8fbff 0%, #fff 100%); }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
-    .hero-badge {
-      display: inline-block; font-size: 12.5px; color: var(--brand);
-      background: var(--brand-light); border-radius: 20px; padding: 5px 14px;
-      font-weight: 600; letter-spacing: .3px; margin-bottom: 18px;
-    }
-    .hero h1 { font-size: 42px; line-height: 1.25; letter-spacing: -.5px; }
-    .hero h1 span { color: var(--brand); }
-    .hero .sub { margin-top: 16px; font-size: 16.5px; color: var(--text-sub); max-width: 460px; }
-    .hero-cta { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-stats { margin-top: 36px; display: flex; gap: 36px; flex-wrap: wrap; }
-    .hero-stats .stat b { display: block; font-size: 20px; color: var(--text); }
-    .hero-stats .stat span { font-size: 12.5px; color: var(--text-muted); }
+      /* ---------- Hero ---------- */
+      .hero {
+        padding: 84px 0 64px;
+        background: linear-gradient(180deg, #f8fbff 0%, #fff 100%);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .hero-badge {
+        display: inline-block;
+        font-size: 12.5px;
+        color: var(--brand);
+        background: var(--brand-light);
+        border-radius: 20px;
+        padding: 5px 14px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        font-size: 42px;
+        line-height: 1.25;
+        letter-spacing: -0.5px;
+      }
+      .hero h1 span {
+        color: var(--brand);
+      }
+      .hero .sub {
+        margin-top: 16px;
+        font-size: 16.5px;
+        color: var(--text-sub);
+        max-width: 460px;
+      }
+      .hero-cta {
+        margin-top: 30px;
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hero-stats {
+        margin-top: 36px;
+        display: flex;
+        gap: 36px;
+        flex-wrap: wrap;
+      }
+      .hero-stats .stat b {
+        display: block;
+        font-size: 20px;
+        color: var(--text);
+      }
+      .hero-stats .stat span {
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
 
-    /* CSS 桌面选区模拟图 */
-    .desk-mock {
-      background:
-        radial-gradient(circle at 80% 20%, #dcebf8 0%, transparent 50%),
-        linear-gradient(160deg, #274b6d 0%, #3c7ebb 60%, #6ba3cd 100%);
-      border-radius: 20px; padding: 26px; min-height: 380px;
-      box-shadow: 0 20px 50px rgba(60, 126, 187, .25);
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start;
-      position: relative; overflow: hidden;
-    }
-    .fence-mock {
-      background: rgba(255, 255, 255, .16);
-      border: 1px solid rgba(255, 255, 255, .35);
-      border-radius: 10px; backdrop-filter: blur(2px);
-      padding: 0; overflow: hidden;
-    }
-    .fence-mock .fm-title {
-      font-size: 12px; color: #fff; font-weight: 600;
-      padding: 8px 12px; background: rgba(0, 0, 0, .18); letter-spacing: .5px;
-    }
-    .fence-mock .fm-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; }
-    .fm-icon { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-    .fm-icon i {
-      width: 34px; height: 34px; border-radius: 8px;
-      background: rgba(255, 255, 255, .85); display: block;
-    }
-    .fm-icon span { font-size: 9.5px; color: rgba(255, 255, 255, .9); }
-    .fm-icon i:nth-child(1) { background: #ffd166; } /* 占位：图标色块 */
-    .fm-icon i { background: rgba(255,255,255,.85); }
-    .fence-mock.tall { grid-row: span 2; }
-    .desk-taskbar {
-      position: absolute; left: 26px; right: 26px; bottom: 14px;
-      height: 30px; border-radius: 8px;
-      background: rgba(0, 0, 0, .25); display: flex; align-items: center; padding: 0 10px;
-    }
-    .desk-taskbar i { width: 12px; height: 12px; border-radius: 3px; background: rgba(255,255,255,.5); margin-right: 8px; }
+      /* CSS 桌面选区模拟图 */
+      .desk-mock {
+        background:
+          radial-gradient(circle at 80% 20%, #dcebf8 0%, transparent 50%),
+          linear-gradient(160deg, #274b6d 0%, #3c7ebb 60%, #6ba3cd 100%);
+        border-radius: 20px;
+        padding: 26px;
+        min-height: 380px;
+        box-shadow: 0 20px 50px rgba(60, 126, 187, 0.25);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-content: start;
+        position: relative;
+        overflow: hidden;
+      }
+      .fence-mock {
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 10px;
+        backdrop-filter: blur(2px);
+        padding: 0;
+        overflow: hidden;
+      }
+      .fence-mock .fm-title {
+        font-size: 12px;
+        color: #fff;
+        font-weight: 600;
+        padding: 8px 12px;
+        background: rgba(0, 0, 0, 0.18);
+        letter-spacing: 0.5px;
+      }
+      .fence-mock .fm-body {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        padding: 14px;
+      }
+      .fm-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+      }
+      .fm-icon i {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.85);
+        display: block;
+      }
+      .fm-icon span {
+        font-size: 9.5px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .fm-icon i:nth-child(1) {
+        background: #ffd166;
+      } /* 占位：图标色块 */
+      .fm-icon i {
+        background: rgba(255, 255, 255, 0.85);
+      }
+      .fence-mock.tall {
+        grid-row: span 2;
+      }
+      .desk-taskbar {
+        position: absolute;
+        left: 26px;
+        right: 26px;
+        bottom: 14px;
+        height: 30px;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.25);
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+      }
+      .desk-taskbar i {
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.5);
+        margin-right: 8px;
+      }
 
-    /* ---------- 通用段落 ---------- */
-    section { padding: 72px 0; }
-    section.alt { background: var(--bg-soft); }
-    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
-    .sec-head .kicker { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: 2px; }
-    .sec-head h2 { font-size: 30px; margin-top: 8px; letter-spacing: -.3px; }
-    .sec-head p { margin-top: 12px; color: var(--text-sub); font-size: 15px; }
+      /* ---------- 通用段落 ---------- */
+      section {
+        padding: 72px 0;
+      }
+      section.alt {
+        background: var(--bg-soft);
+      }
+      .sec-head {
+        text-align: center;
+        max-width: 620px;
+        margin: 0 auto 48px;
+      }
+      .sec-head .kicker {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--brand);
+        letter-spacing: 2px;
+      }
+      .sec-head h2 {
+        font-size: 30px;
+        margin-top: 8px;
+        letter-spacing: -0.3px;
+      }
+      .sec-head p {
+        margin-top: 12px;
+        color: var(--text-sub);
+        font-size: 15px;
+      }
 
-    /* ---------- 功能网格 ---------- */
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .feature-card {
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 26px 24px; transition: all .18s ease;
-    }
-    .feature-card:hover { border-color: #c8d8ea; box-shadow: 0 8px 24px rgba(60,126,187,.08); transform: translateY(-2px); }
-    .feature-card .fi {
-      width: 44px; height: 44px; border-radius: 12px; background: var(--brand-light);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 21px; margin-bottom: 16px;
-    }
-    .feature-card h3 { font-size: 16.5px; margin-bottom: 8px; }
-    .feature-card p { font-size: 13.5px; color: var(--text-sub); }
+      /* ---------- 功能网格 ---------- */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .feature-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 26px 24px;
+        transition: all 0.18s ease;
+      }
+      .feature-card:hover {
+        border-color: #c8d8ea;
+        box-shadow: 0 8px 24px rgba(60, 126, 187, 0.08);
+        transform: translateY(-2px);
+      }
+      .feature-card .fi {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--brand-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        margin-bottom: 16px;
+      }
+      .feature-card h3 {
+        font-size: 16.5px;
+        margin-bottom: 8px;
+      }
+      .feature-card p {
+        font-size: 13.5px;
+        color: var(--text-sub);
+      }
 
-    /* ---------- 对比 + 价格 ---------- */
-    .compare { max-width: 680px; margin: 0 auto 56px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .compare table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .compare th, .compare td { padding: 13px 20px; text-align: center; border-bottom: 1px solid var(--border); }
-    .compare th:first-child, .compare td:first-child { text-align: left; color: var(--text-sub); font-weight: 500; }
-    .compare thead th { background: var(--brand-light); font-size: 13px; color: var(--text); }
-    .compare .yes { color: var(--brand); font-weight: 700; }
-    .compare .no { color: #c3c9d2; }
-    .compare tr:last-child td { border-bottom: none; }
+      /* ---------- 对比 + 价格 ---------- */
+      .compare {
+        max-width: 680px;
+        margin: 0 auto 56px;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .compare table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .compare th,
+      .compare td {
+        padding: 13px 20px;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+      }
+      .compare th:first-child,
+      .compare td:first-child {
+        text-align: left;
+        color: var(--text-sub);
+        font-weight: 500;
+      }
+      .compare thead th {
+        background: var(--brand-light);
+        font-size: 13px;
+        color: var(--text);
+      }
+      .compare .yes {
+        color: var(--brand);
+        font-weight: 700;
+      }
+      .compare .no {
+        color: #c3c9d2;
+      }
+      .compare tr:last-child td {
+        border-bottom: none;
+      }
 
-    .price-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 960px; margin: 0 auto; }
-    .price-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
-      padding: 22px 16px; text-align: center; transition: all .18s ease; position: relative;
-    }
-    .price-card:hover { border-color: #c8d8ea; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(60,126,187,.10); }
-    .price-card.rec { border-color: var(--brand); background: linear-gradient(135deg, #f8fbff 0%, #fff 100%); }
-    .price-card.rec::after {
-      content: "推荐"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-      background: var(--brand); color: #fff; font-size: 11px; padding: 2px 12px; border-radius: 10px;
-    }
-    .price-card.perm { border-color: var(--gold); background: linear-gradient(135deg, #fffcf0 0%, #fff 100%); }
-    .price-card .p-name { font-size: 15px; font-weight: 700; }
-    .price-card .p-period { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
-    .price-card .p-price { margin-top: 14px; font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
-    .price-card.rec .p-price { color: var(--brand); }
-    .price-card.perm .p-price { color: #c47f0a; }
-    .price-card .p-price small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
-    .price-note { text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-sub); }
+      .price-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .price-card {
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px 16px;
+        text-align: center;
+        transition: all 0.18s ease;
+        position: relative;
+      }
+      .price-card:hover {
+        border-color: #c8d8ea;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(60, 126, 187, 0.1);
+      }
+      .price-card.rec {
+        border-color: var(--brand);
+        background: linear-gradient(135deg, #f8fbff 0%, #fff 100%);
+      }
+      .price-card.rec::after {
+        content: "推荐";
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--brand);
+        color: #fff;
+        font-size: 11px;
+        padding: 2px 12px;
+        border-radius: 10px;
+      }
+      .price-card.perm {
+        border-color: var(--gold);
+        background: linear-gradient(135deg, #fffcf0 0%, #fff 100%);
+      }
+      .price-card .p-name {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .price-card .p-period {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+      .price-card .p-price {
+        margin-top: 14px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      .price-card.rec .p-price {
+        color: var(--brand);
+      }
+      .price-card.perm .p-price {
+        color: #c47f0a;
+      }
+      .price-card .p-price small {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--text-muted);
+      }
+      .price-note {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 13px;
+        color: var(--text-sub);
+      }
 
-    /* ---------- PRO 购买 ---------- */
-    .buy-grid { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; max-width: 860px; margin: 40px auto 0; }
-    .buy-qr {
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 24px; text-align: center; box-shadow: 0 2px 16px rgba(0,0,0,.05);
-    }
-    .buy-qr img { width: 180px; height: 180px; border-radius: 10px; border: 1px solid var(--border); }
-    .buy-qr .tip { margin-top: 12px; font-size: 13px; }
-    .buy-qr .tip strong { color: var(--brand); }
-    .buy-qr .sub { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
-    .buy-steps { display: flex; flex-direction: column; gap: 16px; }
-    .buy-step { display: flex; gap: 14px; align-items: flex-start; }
-    .buy-step .n {
-      flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
-      background: var(--brand); color: #fff; font-size: 13px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; margin-top: 2px;
-    }
-    .buy-step b { font-size: 14.5px; }
-    .buy-step p { font-size: 13px; color: var(--text-sub); }
+      /* ---------- PRO 购买 ---------- */
+      .buy-grid {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 32px;
+        align-items: center;
+        max-width: 860px;
+        margin: 40px auto 0;
+      }
+      .buy-qr {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        text-align: center;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.05);
+      }
+      .buy-qr img {
+        width: 180px;
+        height: 180px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+      }
+      .buy-qr .tip {
+        margin-top: 12px;
+        font-size: 13px;
+      }
+      .buy-qr .tip strong {
+        color: var(--brand);
+      }
+      .buy-qr .sub {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
+      .buy-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .buy-step {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .buy-step .n {
+        flex-shrink: 0;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--brand);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+      }
+      .buy-step b {
+        font-size: 14.5px;
+      }
+      .buy-step p {
+        font-size: 13px;
+        color: var(--text-sub);
+      }
 
-    /* ---------- FAQ ---------- */
-    .faq { max-width: 720px; margin: 0 auto; }
-    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; }
-    .faq-item h3 { font-size: 15px; font-weight: 600; }
-    .faq-item p { font-size: 13.5px; color: var(--text-sub); margin-top: 8px; }
+      /* ---------- FAQ ---------- */
+      .faq {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .faq-item {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin-bottom: 12px;
+      }
+      .faq-item h3 {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .faq-item p {
+        font-size: 13.5px;
+        color: var(--text-sub);
+        margin-top: 8px;
+      }
 
-    /* ---------- Footer ---------- */
-    footer { background: #1d2733; color: #9aa7b5; padding: 40px 0; font-size: 13px; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-brand { display: flex; align-items: center; gap: 8px; color: #dfe6ee; font-weight: 600; }
-    .footer-brand img { width: 22px; height: 22px; border-radius: 5px; }
-    footer a:hover { color: #fff; }
+      /* ---------- Footer ---------- */
+      footer {
+        background: #1d2733;
+        color: #9aa7b5;
+        padding: 40px 0;
+        font-size: 13px;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #dfe6ee;
+        font-weight: 600;
+      }
+      .footer-brand img {
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+      }
+      footer a:hover {
+        color: #fff;
+      }
 
-    /* ---------- 响应式 ---------- */
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .price-grid { grid-template-columns: repeat(2, 1fr); }
-      .buy-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .hero h1 { font-size: 32px; }
-    }
-    @media (max-width: 560px) {
-      .feature-grid { grid-template-columns: 1fr; }
-      .price-grid { grid-template-columns: 1fr; }
-      section { padding: 52px 0; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 导航 -->
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a class="nav-logo" href="#top" aria-label="SooBoo Fences 首页">
-        <img src="assets/icon.png" alt="SooBoo Fences 图标" />
-        SooBoo <em>Fences</em>
-      </a>
-      <div class="nav-links">
-        <a href="#features">功能</a>
-        <a href="#pro">免费版与 PRO</a>
-        <a href="#buy">购买开通</a>
-        <a href="#faq">常见问题</a>
-        <a class="btn btn-primary" href="#download">免费下载</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <header class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <span class="hero-badge">Windows 桌面图标整理工具</span>
-        <h1>桌面分区<br />让图标<span>井然有序</span></h1>
-        <p class="sub">
-          创建桌面选区（Fence）把图标归类收纳，Win + 空格一键浮现全部选区。
-          文件始终留在原位零移动，整理桌面不再有任何风险。
-        </p>
-        <div class="hero-cta" id="download">
-          <!-- 下载指向官网仓库的 GitHub Release（releases/latest 自动跳转最新版本） -->
-          <a class="btn btn-primary btn-lg" href="https://github.com/LuckLin520/sooboo_fences/releases/latest" target="_blank" rel="noopener">免费下载</a>
-          <a class="btn btn-ghost btn-lg" href="#pro">了解 PRO</a>
+      /* ---------- 响应式 ---------- */
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .feature-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .price-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .buy-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero h1 {
+          font-size: 32px;
+        }
+      }
+      @media (max-width: 560px) {
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+        .price-grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 52px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 导航 -->
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a class="nav-logo" href="#top" aria-label="SooBoo Fences 首页">
+          <img src="assets/icon.png" alt="SooBoo Fences 图标" />
+          SooBoo <em>Fences</em>
+        </a>
+        <div class="nav-links">
+          <a href="#features">功能</a>
+          <a href="#pro">免费版与 PRO</a>
+          <a href="#buy">购买开通</a>
+          <a href="#faq">常见问题</a>
+          <a
+            class="btn btn-primary"
+            href="https://github.com/LuckLin520/sooboo_fences/releases/latest"
+            target="_blank"
+            >免费下载</a
+          >
         </div>
-        <div class="hero-stats">
-          <div class="stat"><b>Win 10 / 11</b><span>完美兼容</span></div>
-          <div class="stat"><b>2 个选区</b><span>免费版可用</span></div>
-          <div class="stat"><b>0 移动</b><span>文件始终在原位</span></div>
-        </div>
       </div>
+    </nav>
 
-      <!-- 纯 CSS 桌面选区模拟 -->
-      <div class="desk-mock" role="img" aria-label="SooBoo Fences 桌面分区效果示意：多个半透明选区将图标分类收纳">
-        <div class="fence-mock">
-          <div class="fm-title">工作文档</div>
-          <div class="fm-body">
-            <div class="fm-icon"><i></i><span>周报.docx</span></div>
-            <div class="fm-icon"><i></i><span>方案.pptx</span></div>
-            <div class="fm-icon"><i></i><span>预算.xlsx</span></div>
+    <!-- Hero -->
+    <header class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Windows 桌面图标整理工具</span>
+          <h1>桌面分区<br />让图标<span>井然有序</span></h1>
+          <p class="sub">
+            创建桌面选区（Fence）把图标归类收纳，Win + 空格一键浮现全部选区。
+            文件始终留在原位零移动，整理桌面不再有任何风险。
+          </p>
+          <div class="hero-cta" id="download">
+            <!-- 下载指向官网仓库的 GitHub Release（releases/latest 自动跳转最新版本） -->
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://github.com/LuckLin520/sooboo_fences/releases/latest"
+              target="_blank"
+              >免费下载</a
+            >
+            <a class="btn btn-ghost btn-lg" href="#pro">了解 PRO</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><b>Win 10 / 11</b><span>完美兼容</span></div>
+            <div class="stat"><b>2 个选区</b><span>免费版可用</span></div>
+            <div class="stat"><b>0 移动</b><span>文件始终在原位</span></div>
           </div>
         </div>
-        <div class="fence-mock tall">
-          <div class="fm-title">常用工具</div>
-          <div class="fm-body">
-            <div class="fm-icon"><i></i><span>浏览器</span></div>
-            <div class="fm-icon"><i></i><span>终端</span></div>
-            <div class="fm-icon"><i></i><span>笔记</span></div>
-            <div class="fm-icon"><i></i><span>截图</span></div>
-            <div class="fm-icon"><i></i><span>压缩</span></div>
-            <div class="fm-icon"><i></i><span>播放器</span></div>
+
+        <!-- 纯 CSS 桌面选区模拟 -->
+        <div
+          class="desk-mock"
+          role="img"
+          aria-label="SooBoo Fences 桌面分区效果示意：多个半透明选区将图标分类收纳"
+        >
+          <div class="fence-mock">
+            <div class="fm-title">工作文档</div>
+            <div class="fm-body">
+              <div class="fm-icon"><i></i><span>周报.docx</span></div>
+              <div class="fm-icon"><i></i><span>方案.pptx</span></div>
+              <div class="fm-icon"><i></i><span>预算.xlsx</span></div>
+            </div>
           </div>
-        </div>
-        <div class="fence-mock">
-          <div class="fm-title">待处理</div>
-          <div class="fm-body">
-            <div class="fm-icon"><i></i><span>发票.pdf</span></div>
-            <div class="fm-icon"><i></i><span>合同.pdf</span></div>
+          <div class="fence-mock tall">
+            <div class="fm-title">常用工具</div>
+            <div class="fm-body">
+              <div class="fm-icon"><i></i><span>浏览器</span></div>
+              <div class="fm-icon"><i></i><span>终端</span></div>
+              <div class="fm-icon"><i></i><span>笔记</span></div>
+              <div class="fm-icon"><i></i><span>截图</span></div>
+              <div class="fm-icon"><i></i><span>压缩</span></div>
+              <div class="fm-icon"><i></i><span>播放器</span></div>
+            </div>
           </div>
-        </div>
-        <div class="desk-taskbar"><i></i><i></i><i></i></div>
-      </div>
-    </div>
-  </header>
-
-  <!-- 功能 -->
-  <section id="features">
-    <div class="container">
-      <div class="sec-head">
-        <div class="kicker">FEATURES</div>
-        <h2>为高效桌面而生</h2>
-        <p>把杂乱图标收纳进一个个半透明选区，需要时随时浮现，不需要时沉回桌面。</p>
-      </div>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="fi">🗂️</div>
-          <h3>桌面分区收纳</h3>
-          <p>框选桌面即可创建选区，把图标拖入选区归类。支持重叠推离与自动空位查找，选区永远整整齐齐。</p>
-        </div>
-        <div class="feature-card">
-          <div class="fi">✨</div>
-          <h3>Win + 空格一键浮现</h3>
-          <p>按住 Win 再按空格，所有选区立刻浮到所有窗口之上；松开即沉回桌面层，快速查看、随手收纳。</p>
-        </div>
-        <div class="feature-card">
-          <div class="fi">🛡️</div>
-          <h3>文件零移动，更安全</h3>
-          <p>独特「属性隐藏」方案：文件始终保留在桌面原路径，不发生任何移动；移出或删除选区自动还原。</p>
-        </div>
-        <div class="feature-card">
-          <div class="fi">🎨</div>
-          <h3>主题自由定制</h3>
-          <p>标题文字、背景与透明度、边框粗细与颜色均可调整，实时预览，一键应用到全部选区。</p>
-        </div>
-        <div class="feature-card">
-          <div class="fi">🖥️</div>
-          <h3>多屏高分屏适配</h3>
-          <p>原生支持多显示器与 100%–200% 缩放（PerMonitorV2），跨屏拖动选区位置精准不漂移。</p>
-        </div>
-        <div class="feature-card">
-          <div class="fi">⚡</div>
-          <h3>轻量后台常驻</h3>
-          <p>托盘静默守护，开机自启可选；选区布局自动持久化，重启电脑后原样恢复。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 免费 vs PRO -->
-  <section id="pro" class="alt">
-    <div class="container">
-      <div class="sec-head">
-        <div class="kicker">PRICING</div>
-        <h2>免费开始，按需升级</h2>
-        <p>免费版即可体验核心的桌面分区整理，PRO 解锁无限选区与主题保存。</p>
-      </div>
-
-      <div class="compare">
-        <table>
-          <thead>
-            <tr><th>功能</th><th>免费版</th><th>PRO</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>桌面选区（Fence）</td><td>2 个</td><td class="yes">无限</td></tr>
-            <tr><td>Win+空格 一键浮现</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>文件零移动收纳</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>主题配置保存</td><td class="no">—</td><td class="yes">✓</td></tr>
-            <tr><td>后续版本更新</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="price-grid">
-        <div class="price-card">
-          <div class="p-name">月度版</div>
-          <div class="p-period">灵活按月</div>
-          <div class="p-price">¥2.8<small> / 月</small></div>
-        </div>
-        <div class="price-card">
-          <div class="p-name">季度版</div>
-          <div class="p-period">省心之选</div>
-          <div class="p-price">¥6.8<small> / 季</small></div>
-        </div>
-        <div class="price-card">
-          <div class="p-name">年度版</div>
-          <div class="p-period">超值之选</div>
-          <div class="p-price">¥18.8<small> / 年</small></div>
-        </div>
-        <div class="price-card rec">
-          <div class="p-name">三年版</div>
-          <div class="p-period">长期陪伴</div>
-          <div class="p-price">¥38.8<small> / 三年</small></div>
-        </div>
-        <div class="price-card perm">
-          <div class="p-name">永久版</div>
-          <div class="p-period">一次付费 终身使用</div>
-          <div class="p-price">¥88.8<small> / 永久</small></div>
-        </div>
-      </div>
-      <p class="price-note">暂不支持在线支付，扫码添加客服即可快速开通。</p>
-    </div>
-  </section>
-
-  <!-- 购买开通 -->
-  <section id="buy">
-    <div class="container">
-      <div class="sec-head">
-        <div class="kicker">BUY</div>
-        <h2>三步开通 PRO</h2>
-      </div>
-      <div class="buy-grid">
-        <div class="buy-qr">
-          <img src="assets/wechat-qr.png" alt="SooBoo Fences 客服微信二维码，扫码咨询开通 PRO" />
-          <div class="tip">添加好友请备注：<strong>PRO</strong></div>
-          <div class="sub">扫码联系客服 · 快速开通</div>
-        </div>
-        <div class="buy-steps">
-          <div class="buy-step">
-            <span class="n">1</span>
-            <div><b>扫码添加客服微信</b><p>备注「PRO」，客服工作时间秒回。</p></div>
+          <div class="fence-mock">
+            <div class="fm-title">待处理</div>
+            <div class="fm-body">
+              <div class="fm-icon"><i></i><span>发票.pdf</span></div>
+              <div class="fm-icon"><i></i><span>合同.pdf</span></div>
+            </div>
           </div>
-          <div class="buy-step">
-            <span class="n">2</span>
-            <div><b>发送登录邮箱和套餐</b><p>告诉客服你的注册邮箱与想开通的套餐（月/季/年/三年/永久）。</p></div>
+          <div class="desk-taskbar"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 功能 -->
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">FEATURES</div>
+          <h2>为高效桌面而生</h2>
+          <p>
+            把杂乱图标收纳进一个个半透明选区，需要时随时浮现，不需要时沉回桌面。
+          </p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="fi">🗂️</div>
+            <h3>桌面分区收纳</h3>
+            <p>
+              框选桌面即可创建选区，把图标拖入选区归类。支持重叠推离与自动空位查找，选区永远整整齐齐。
+            </p>
           </div>
-          <div class="buy-step">
-            <span class="n">3</span>
-            <div><b>应用内登录即生效</b><p>开通后在 SooBoo Fences 内登录账号，托盘即可看到 PRO 状态与到期时间。</p></div>
+          <div class="feature-card">
+            <div class="fi">✨</div>
+            <h3>Win + 空格一键浮现</h3>
+            <p>
+              按住 Win
+              再按空格，所有选区立刻浮到所有窗口之上；松开即沉回桌面层，快速查看、随手收纳。
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">🛡️</div>
+            <h3>文件零移动，更安全</h3>
+            <p>
+              独特「属性隐藏」方案：文件始终保留在桌面原路径，不发生任何移动；移出或删除选区自动还原。
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">🎨</div>
+            <h3>主题自由定制</h3>
+            <p>
+              标题文字、背景与透明度、边框粗细与颜色均可调整，实时预览，一键应用到全部选区。
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">🖥️</div>
+            <h3>多屏高分屏适配</h3>
+            <p>
+              原生支持多显示器与 100%–200%
+              缩放（PerMonitorV2），跨屏拖动选区位置精准不漂移。
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="fi">⚡</div>
+            <h3>轻量后台常驻</h3>
+            <p>
+              托盘静默守护，开机自启可选；选区布局自动持久化，重启电脑后原样恢复。
+            </p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="alt">
-    <div class="container">
-      <div class="sec-head">
-        <div class="kicker">FAQ</div>
-        <h2>常见问题</h2>
-      </div>
-      <div class="faq">
-        <div class="faq-item">
-          <h3>SooBoo Fences 会移动我的桌面文件吗？</h3>
-          <p>不会。文件始终保留在桌面原路径，零移动、零风险。收进选区后仅临时隐藏桌面原图标，移出或删除选区时自动还原。</p>
+    <!-- 免费 vs PRO -->
+    <section id="pro" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">PRICING</div>
+          <h2>免费开始，按需升级</h2>
+          <p>免费版即可体验核心的桌面分区整理，PRO 解锁无限选区与主题保存。</p>
         </div>
-        <div class="faq-item">
-          <h3>免费版和 PRO 版有什么区别？</h3>
-          <p>免费版支持创建 2 个桌面选区，可完整体验分区收纳与一键浮现；PRO 解锁无限选区与主题配置保存。月度 2.8 元 / 季度 6.8 元 / 年度 18.8 元 / 三年 38.8 元 / 永久 88.8 元。</p>
-        </div>
-        <div class="faq-item">
-          <h3>支持哪些 Windows 版本？</h3>
-          <p>支持 Windows 10 与 Windows 11，原生适配多显示器与 100%–200% 高分屏缩放。</p>
-        </div>
-        <div class="faq-item">
-          <h3>Win + 空格 一键浮现是什么？</h3>
-          <p>按住 Win 键再按空格，所有桌面选区会立即浮现在所有应用窗口之上，方便快速查看与整理；松开按键选区自动沉回桌面层。</p>
-        </div>
-        <div class="faq-item">
-          <h3>如何购买开通 PRO？</h3>
-          <p>在应用内或本页扫码添加客服微信（备注 PRO），发送登录邮箱与想开通的套餐即可快速开通，开通后应用内登录即生效。</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/icon.png" alt="SooBoo Fences" />
-        SooBoo Fences
-      </div>
-      <div>
-        <a href="#features">功能</a> ·
-        <a href="#pro">价格</a> ·
-        <a href="#faq">常见问题</a>
-      </div>
-      <div>© 2026 Sooboo · Windows 桌面整理工具</div>
-    </div>
-  </footer>
+        <div class="compare">
+          <table>
+            <thead>
+              <tr>
+                <th>功能</th>
+                <th>免费版</th>
+                <th>PRO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>桌面选区（Fence）</td>
+                <td>2 个</td>
+                <td class="yes">无限</td>
+              </tr>
+              <tr>
+                <td>Win+空格 一键浮现</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>文件零移动收纳</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>主题配置保存</td>
+                <td class="no">—</td>
+                <td class="yes">✓</td>
+              </tr>
+              <tr>
+                <td>后续版本更新</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-</body>
+        <div class="price-grid">
+          <div class="price-card">
+            <div class="p-name">月度版</div>
+            <div class="p-period">灵活按月</div>
+            <div class="p-price">¥2.8<small> / 月</small></div>
+          </div>
+          <div class="price-card">
+            <div class="p-name">季度版</div>
+            <div class="p-period">省心之选</div>
+            <div class="p-price">¥6.8<small> / 季</small></div>
+          </div>
+          <div class="price-card">
+            <div class="p-name">年度版</div>
+            <div class="p-period">超值之选</div>
+            <div class="p-price">¥18.8<small> / 年</small></div>
+          </div>
+          <div class="price-card rec">
+            <div class="p-name">三年版</div>
+            <div class="p-period">长期陪伴</div>
+            <div class="p-price">¥38.8<small> / 三年</small></div>
+          </div>
+          <div class="price-card perm">
+            <div class="p-name">永久版</div>
+            <div class="p-period">一次付费 终身使用</div>
+            <div class="p-price">¥88.8<small> / 永久</small></div>
+          </div>
+        </div>
+        <p class="price-note">暂不支持在线支付，扫码添加客服即可快速开通。</p>
+      </div>
+    </section>
+
+    <!-- 购买开通 -->
+    <section id="buy">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">BUY</div>
+          <h2>三步开通 PRO</h2>
+        </div>
+        <div class="buy-grid">
+          <div class="buy-qr">
+            <img
+              src="assets/wechat-qr.png"
+              alt="SooBoo Fences 客服微信二维码，扫码咨询开通 PRO"
+            />
+            <div class="tip">添加好友请备注：<strong>PRO</strong></div>
+            <div class="sub">扫码联系客服 · 快速开通</div>
+          </div>
+          <div class="buy-steps">
+            <div class="buy-step">
+              <span class="n">1</span>
+              <div>
+                <b>扫码添加客服微信</b>
+                <p>备注「PRO」，客服工作时间秒回。</p>
+              </div>
+            </div>
+            <div class="buy-step">
+              <span class="n">2</span>
+              <div>
+                <b>发送登录邮箱和套餐</b>
+                <p>
+                  告诉客服你的注册邮箱与想开通的套餐（月/季/年/三年/永久）。
+                </p>
+              </div>
+            </div>
+            <div class="buy-step">
+              <span class="n">3</span>
+              <div>
+                <b>应用内登录即生效</b>
+                <p>
+                  开通后在 SooBoo Fences 内登录账号，托盘即可看到 PRO
+                  状态与到期时间。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="kicker">FAQ</div>
+          <h2>常见问题</h2>
+        </div>
+        <div class="faq">
+          <div class="faq-item">
+            <h3>SooBoo Fences 会移动我的桌面文件吗？</h3>
+            <p>
+              不会。文件始终保留在桌面原路径，零移动、零风险。收进选区后仅临时隐藏桌面原图标，移出或删除选区时自动还原。
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>免费版和 PRO 版有什么区别？</h3>
+            <p>
+              免费版支持创建 2 个桌面选区，可完整体验分区收纳与一键浮现；PRO
+              解锁无限选区与主题配置保存。月度 2.8 元 / 季度 6.8 元 / 年度 18.8
+              元 / 三年 38.8 元 / 永久 88.8 元。
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>支持哪些 Windows 版本？</h3>
+            <p>
+              支持 Windows 10 与 Windows 11，原生适配多显示器与 100%–200%
+              高分屏缩放。
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Win + 空格 一键浮现是什么？</h3>
+            <p>
+              按住 Win
+              键再按空格，所有桌面选区会立即浮现在所有应用窗口之上，方便快速查看与整理；松开按键选区自动沉回桌面层。
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>如何购买开通 PRO？</h3>
+            <p>
+              在应用内或本页扫码添加客服微信（备注
+              PRO），发送登录邮箱与想开通的套餐即可快速开通，开通后应用内登录即生效。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="assets/icon.png" alt="SooBoo Fences" />
+          SooBoo Fences
+        </div>
+        <div>
+          <a href="#features">功能</a> · <a href="#pro">价格</a> ·
+          <a href="#faq">常见问题</a>
+        </div>
+        <div>© 2026 Sooboo · Windows 桌面整理工具</div>
+      </div>
+    </footer>
+  </body>
 </html>
