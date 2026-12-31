@@ -138,3 +138,7 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
 - 全局鼠标/键盘钩子可能被杀毒软件误报，请加白
 - `Win+Space` 按住期间系统输入法切换被抑制（松开即恢复）
 - WebView2 付费墙需系统已安装 Evergreen Runtime，未安装时自动降级为外部浏览器打开
+
+## 开源协议
+
+本项目基于 [MIT License](LICENSE) 开源。
