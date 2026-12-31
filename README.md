@@ -13,7 +13,8 @@
 >
 > ### 关于发行包后端与自部署
 >
-> - 当前 GitHub Releases 发布的安装包默认连接维护者的**私有服务器**（`https://api.sooboo.top`），账号登录 / 注册、PRO / VIP 付费墙与订阅状态等功能依赖该后端（付费墙页面托管于 `fences.sooboo.top`）。
+> - **基础功能不依赖服务器，下载安装即可使用**：框选创建选区、图标拖入拖出、选区管理、热键 `Win+Space` 浮现、多显示器支持、快捷方式箭头切换等核心功能均可离线使用，无需注册登录（免费版限制 2 个选区）。
+> - 当前 GitHub Releases 发布的安装包默认连接维护者的**私有服务器**（`https://api.sooboo.top`），账号登录 / 注册、PRO / VIP 付费墙与订阅状态等**高级功能**依赖该后端（付费墙页面托管于 `fences.sooboo.top`）。
 > - 项目现已**全部开源**：后端代码位于 [zzl-cloud](https://github.com/LuckLin520/zzl-cloud)（`service-sooboo` + `service-gateway`）。有条件的可以**自行部署后端**（部署后修改 `Services/AppConfig.cs` 中的 `ApiBaseUrl` / `ProWallUrl` 并重新构建）；也可以 **fork 客户端源码**，去除登录注册、云端接口与 VIP / PRO 付费相关功能，作为纯本地工具使用。
 
 仿 Stardock Fences 的 Windows 桌面图标整理软件，C# / .NET 8 / WPF 实现。
