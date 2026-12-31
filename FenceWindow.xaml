@@ -1,0 +1,218 @@
+<Window x:Class="SoobooFences.FenceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SoobooFences"
+        xmlns:models="clr-namespace:SoobooFences.Models"
+        mc:Ignorable="d"
+        Title="FenceWindow"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Focusable="True"
+        AllowDrop="True"
+        DragEnter="Window_DragEnter"
+        DragOver="Window_DragOver"
+        DragLeave="Window_DragLeave"
+        Drop="Window_Drop"
+        KeyDown="Window_KeyDown"
+        MinWidth="168"
+        MinHeight="114"
+        Width="320" Height="240">
+
+    <Window.Resources>
+        <local:PathToIconConverter x:Key="PathToIconConverter"/>
+
+        <Style x:Key="ResizeThumbStyle" TargetType="Thumb">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Rectangle Fill="Transparent"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <ContextMenu x:Key="FenceContextMenu" Opened="FenceContextMenu_Opened">
+            <!-- 锁定/解锁切换：Header 在菜单打开时按 IsEffectivelyLocked（含 Pro 冻结）动态设置 -->
+            <MenuItem Header="锁定选区" Tag="lock-toggle" Click="LockToggleMenu_Click"/>
+            <MenuItem Header="重命名选区" Click="RenameMenuItem_Click"/>
+            <MenuItem Header="删除选区（还原文件到桌面）" Click="CloseMenuItem_Click"/>
+            <Separator/>
+            <MenuItem Header="主题配置" Click="ThemeConfigMenu_Click"/>
+        </ContextMenu>
+
+        <DataTemplate x:Key="FenceItemTemplate" DataType="{x:Type models:FenceItem}">
+            <!-- 宽度固定 71 与列槽位对齐；高度自适应内容 + 上下统一 padding：
+                 一行/两行名称的下间距一致 -->
+            <Border x:Name="ItemRoot"
+                    Width="71"
+                    VerticalAlignment="Top"
+                    Padding="4"
+                    Background="Transparent"
+                    CornerRadius="4"
+                    ToolTip="{Binding FileName}"
+                    MouseLeftButtonDown="Item_MouseLeftButtonDown"
+                    PreviewMouseLeftButtonUp="Item_PreviewMouseLeftButtonUp"
+                    PreviewMouseMove="Item_PreviewMouseMove"
+                    PreviewMouseRightButtonDown="Item_PreviewMouseRightButtonDown"
+                    PreviewMouseRightButtonUp="Item_PreviewMouseRightButtonUp">
+                <StackPanel HorizontalAlignment="Center">
+                    <Image Width="36" Height="36"
+                           Source="{Binding Path, Converter={StaticResource PathToIconConverter}}"
+                           Stretch="Uniform"/>
+                    <!-- 名称 / 原地重命名编辑框（63+左右padding=71，不超出列槽位） -->
+                    <Grid MaxWidth="63" Margin="0,3,0,0">
+                        <TextBlock x:Name="NameText"
+                                   Text="{Binding FileName}"
+                                   Foreground="White"
+                                   FontSize="11"
+                                   TextTrimming="CharacterEllipsis"
+                                   TextWrapping="Wrap"
+                                   MaxHeight="32"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"/>
+                        <TextBox x:Name="NameEdit"
+                                 Visibility="Collapsed"
+                                 Text="{Binding FileName, UpdateSourceTrigger=Explicit}"
+                                 FontSize="11"
+                                 Padding="1"
+                                 BorderBrush="#FF3C7EBB"
+                                 Background="White"
+                                 Foreground="Black"
+                                 HorizontalAlignment="Stretch"
+                                 LostFocus="NameEdit_LostFocus"
+                                 KeyDown="NameEdit_KeyDown"
+                                 IsVisibleChanged="NameEdit_IsVisibleChanged"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter TargetName="ItemRoot" Property="Background" Value="#403C7EBB"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsEditing}" Value="True">
+                    <Setter TargetName="NameText" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="NameEdit" Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Border x:Name="OuterBorder" Background="#AA000000"
+                BorderBrush="#FF3C7EBB"
+                BorderThickness="2"
+                CornerRadius="6">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 标题栏 -->
+                <Border x:Name="TitleBarBorder"
+                        Grid.Row="0"
+                        Background="#CC2D2D2D"
+                        Height="25"
+                        CornerRadius="4,4,0,0"
+                        ContextMenu="{DynamicResource FenceContextMenu}"
+                        MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"
+                        MouseMove="TitleBar_MouseMove"
+                        MouseLeftButtonUp="TitleBar_MouseLeftButtonUp">
+                    <Grid>
+                        <TextBlock x:Name="TitleText" Text="{Binding FenceInfo.Name, FallbackValue=Fence}"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"/>
+                        <TextBox x:Name="TitleEdit"
+                                 Visibility="Collapsed"
+                                 FontSize="12"
+                                 FontWeight="SemiBold"
+                                 Padding="6,1"
+                                 VerticalAlignment="Center"
+                                 HorizontalAlignment="Center"
+                                 MinWidth="80"
+                                 MaxWidth="180"
+                                 BorderThickness="1"
+                                 BorderBrush="#FF3C7EBB"
+                                 Background="White"
+                                 Foreground="Black"
+                                 LostFocus="TitleEdit_LostFocus"
+                                 KeyDown="TitleEdit_KeyDown"
+                                 IsVisibleChanged="TitleEdit_IsVisibleChanged"/>
+                    </Grid>
+                </Border>
+
+                <!-- 图标区：Canvas 自由布局 + 框选矩形 -->
+                <Canvas x:Name="IconCanvas"
+                        Grid.Row="1"
+                        Background="Transparent"
+                        ClipToBounds="True"
+                        Margin="4"
+                        MouseLeftButtonDown="Canvas_MouseLeftButtonDown"
+                        PreviewMouseMove="Canvas_PreviewMouseMove"
+                        MouseLeftButtonUp="Canvas_MouseLeftButtonUp"
+                        MouseRightButtonDown="Canvas_MouseRightButtonDown"
+                        MouseRightButtonUp="Canvas_MouseRightButtonUp">
+                    <ItemsControl ItemsSource="{Binding FenceInfo.Items}"
+                                  ItemTemplate="{StaticResource FenceItemTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <Canvas/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                                <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                                <!-- 列槽位固定宽（与 ItemW 一致）：槽位从 X 起占满，
+                                     与顶部 6px（边框2+Margin4）内边距对齐；
+                                     此处比条目宽会让槽位在容器内居中、左侧多出缩进 -->
+                                <Setter Property="Width" Value="71"/>
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                    </ItemsControl>
+                    <Rectangle x:Name="RubberBand"
+                               Stroke="#FF3C7EBB"
+                               StrokeThickness="1"
+                               Fill="#223C7EBB"
+                               Visibility="Collapsed"
+                               IsHitTestVisible="False"/>
+                </Canvas>
+            </Grid>
+        </Border>
+
+        <!-- 尺寸调整手柄 -->
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="n" Cursor="SizeNS"
+               Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="s" Cursor="SizeNS"
+               Height="6" HorizontalAlignment="Stretch" VerticalAlignment="Bottom"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="w" Cursor="SizeWE"
+               Width="6" VerticalAlignment="Stretch" HorizontalAlignment="Left"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="e" Cursor="SizeWE"
+               Width="6" VerticalAlignment="Stretch" HorizontalAlignment="Right"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="nw" Cursor="SizeNWSE"
+               Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Top"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="ne" Cursor="SizeNESW"
+               Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Top"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="sw" Cursor="SizeNESW"
+               Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+        <Thumb Style="{StaticResource ResizeThumbStyle}" Tag="se" Cursor="SizeNWSE"
+               Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+               DragDelta="ResizeThumb_DragDelta" DragCompleted="ResizeThumb_DragCompleted"/>
+    </Grid>
+</Window>

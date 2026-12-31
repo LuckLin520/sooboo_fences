@@ -1,0 +1,21 @@
+<Window x:Class="SoobooFences.SelectionOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        Focusable="False">
+    <Window.Resources>
+        <ContextMenu x:Key="SelectionMenu">
+            <MenuItem Header="在此处创建选区" Click="CreateMenu_Click"/>
+            <MenuItem Header="取消" Click="CancelMenu_Click"/>
+        </ContextMenu>
+    </Window.Resources>
+    <Grid Background="Transparent">
+        <Canvas x:Name="OverlayCanvas"/>
+    </Grid>
+</Window>

@@ -1,0 +1,65 @@
+<Window x:Class="SoobooFences.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="登录" Height="380" Width="400"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="ToolWindow"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="登录 SooBoo Fences" FontSize="18" FontWeight="SemiBold" Foreground="#222" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBlock Text="邮箱" Foreground="#555" FontSize="12" Margin="0,0,0,4"/>
+            <TextBox x:Name="EmailBox" Height="36" Padding="8,0" VerticalContentAlignment="Center"
+                     BorderBrush="#CCC" BorderThickness="1"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <TextBlock Text="密码" Foreground="#555" FontSize="12" Margin="0,0,0,4"/>
+            <PasswordBox x:Name="PwdBox" Height="36" Padding="8,0" VerticalContentAlignment="Center"
+                         BorderBrush="#CCC" BorderThickness="1"/>
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorText" Grid.Row="3" Foreground="#D32F2F" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" Margin="0,0,0,12"/>
+
+        <Button Grid.Row="4" x:Name="LoginBtn" Content="登录" Height="40" Background="#3C7EBB" Foreground="White"
+                BorderThickness="0" FontSize="14" Cursor="Hand" Click="LoginBtn_Click" IsDefault="True">
+            <Button.Style>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#2E6BA3"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Background" Value="#B0BEC5"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+
+        <TextBlock Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,16,0,0">
+            <Run Text="还没有账号？" Foreground="#888" FontSize="12"/>
+            <Hyperlink Click="GoRegister_Click" FontSize="12">去注册</Hyperlink>
+        </TextBlock>
+    </Grid>
+</Window>

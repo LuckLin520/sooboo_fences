@@ -1,0 +1,168 @@
+<Window x:Class="SoobooFences.ThemeConfigWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="主题配置" Height="583" Width="460"
+        WindowStartupLocation="Manual"
+        ResizeMode="NoResize"
+        WindowStyle="ToolWindow"
+        ShowInTaskbar="False">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 预览区 -->
+        <Border x:Name="PreviewOuter" Grid.Row="0" Height="90" CornerRadius="6" BorderThickness="2" Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border x:Name="PreviewTitleBar" CornerRadius="4,4,0,0" Height="25">
+                    <TextBlock x:Name="PreviewTitleText" Text="预览选区" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+                </Border>
+                <TextBlock Grid.Row="1" Text="预览背景" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" Opacity="0.7"/>
+            </Grid>
+        </Border>
+
+        <!-- 配置项 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- 标题栏 -->
+                <GroupBox Header="标题栏" Margin="0,0,0,8" Padding="8">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="68"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="文字颜色" VerticalAlignment="Center"/>
+                            <Border x:Name="TitleFgPreview" Grid.Column="1" Height="22" BorderBrush="#888" BorderThickness="1" Margin="4,0"/>
+                            <Button Grid.Column="2" Content="..." Click="PickTitleFg_Click" Margin="2,0"/>
+                            <TextBox x:Name="TitleFgHex" Grid.Column="3" VerticalContentAlignment="Center" Margin="2,0" IsReadOnly="True"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="68"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="背景颜色" VerticalAlignment="Center"/>
+                            <Border x:Name="TitleBgPreview" Grid.Column="1" Height="22" BorderBrush="#888" BorderThickness="1" Margin="4,0"/>
+                            <Button Grid.Column="2" Content="..." Click="PickTitleBg_Click" Margin="2,0"/>
+                            <TextBox x:Name="TitleBgHex" Grid.Column="3" VerticalContentAlignment="Center" Margin="2,0" IsReadOnly="True"/>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="背景透明度" VerticalAlignment="Center"/>
+                            <Slider x:Name="TitleBgOpacitySlider" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="10" IsSnapToTickEnabled="False" Margin="4,0" ValueChanged="Slider_ValueChanged"/>
+                            <TextBlock x:Name="TitleBgOpacityText" Grid.Column="2" Text="80%" VerticalAlignment="Center" Margin="4,0"/>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 边框 -->
+                <GroupBox Header="边框" Margin="0,0,0,8" Padding="8">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="粗细 (像素)" VerticalAlignment="Center"/>
+                            <Slider x:Name="BorderThicknessSlider" Grid.Column="1" Minimum="1" Maximum="8" TickFrequency="1" IsSnapToTickEnabled="True" Margin="4,0" ValueChanged="Slider_ValueChanged"/>
+                            <TextBlock x:Name="BorderThicknessText" Grid.Column="2" Text="2px" VerticalAlignment="Center" Margin="4,0"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="68"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="边框颜色" VerticalAlignment="Center"/>
+                            <Border x:Name="BorderColorPreview" Grid.Column="1" Height="22" BorderBrush="#888" BorderThickness="1" Margin="4,0"/>
+                            <Button Grid.Column="2" Content="..." Click="PickBorderColor_Click" Margin="2,0"/>
+                            <TextBox x:Name="BorderColorHex" Grid.Column="3" VerticalContentAlignment="Center" Margin="2,0" IsReadOnly="True"/>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="边框透明度" VerticalAlignment="Center"/>
+                            <Slider x:Name="BorderOpacitySlider" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="10" IsSnapToTickEnabled="False" Margin="4,0" ValueChanged="Slider_ValueChanged"/>
+                            <TextBlock x:Name="BorderOpacityText" Grid.Column="2" Text="100%" VerticalAlignment="Center" Margin="4,0"/>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- 选区 -->
+                <GroupBox Header="选区" Margin="0,0,0,0" Padding="8">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                                <ColumnDefinition Width="68"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="背景颜色" VerticalAlignment="Center"/>
+                            <Border x:Name="FenceBgPreview" Grid.Column="1" Height="22" BorderBrush="#888" BorderThickness="1" Margin="4,0"/>
+                            <Button Grid.Column="2" Content="..." Click="PickFenceBg_Click" Margin="2,0"/>
+                            <TextBox x:Name="FenceBgHex" Grid.Column="3" VerticalContentAlignment="Center" Margin="2,0" IsReadOnly="True"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="背景透明度" VerticalAlignment="Center"/>
+                            <Slider x:Name="FenceBgOpacitySlider" Grid.Column="1" Minimum="0" Maximum="100" TickFrequency="10" IsSnapToTickEnabled="False" Margin="4,0" ValueChanged="Slider_ValueChanged"/>
+                            <TextBlock x:Name="FenceBgOpacityText" Grid.Column="2" Text="66%" VerticalAlignment="Center" Margin="4,0"/>
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="40"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="边框圆角" VerticalAlignment="Center"/>
+                            <Slider x:Name="BorderCornerRadiusSlider" Grid.Column="1" Minimum="0" Maximum="20" TickFrequency="1" IsSnapToTickEnabled="True" Margin="4,0" ValueChanged="Slider_ValueChanged"/>
+                            <TextBlock x:Name="BorderCornerRadiusText" Grid.Column="2" Text="6px" VerticalAlignment="Center" Margin="4,0"/>
+                        </Grid>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 底部按钮 -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="恢复默认" Width="80" Margin="0,0,8,0" Click="ResetDefault_Click"/>
+                <Button Content="应用到全局" Width="90" Margin="0,0,8,0" Click="ApplyToAll_Click"/>
+                <Button Content="应用到当前选区" Width="110" Margin="0,0,0,0" Click="ApplyToCurrent_Click"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                <Button Content="保存" Width="70" Margin="0,0,8,0" IsDefault="True" Click="Save_Click"/>
+                <Button Content="取消" Width="70" IsCancel="False" Click="Cancel_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

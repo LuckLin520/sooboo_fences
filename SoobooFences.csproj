@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <!-- 发布版本号：npm run release 时由 scripts/release.mjs 与 Services/AppConfig.cs 一并更新 -->
+    <Version>1.1.6</Version>
+    <!-- 仅保留简体中文卫星资源：publish 不再产出 zh-Hant 等语言的 *.resources.dll（约 15MB），
+         安装包（整体打包 publish\app）自动变小；英文为中性语言本就没有卫星程序集 -->
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\icon.ico" />
+    <Resource Include="Assets\icon.png" />
+    <!-- PRO 付费墙页面与客服二维码（源文件位于 official_web 子仓库）。
+         仅 Debug 复制进输出目录（Debug 版 WebView2 以 file:// 加载本地页）；
+         Release 走在线 URL，本地文件用不上，打包时不带 -->
+    <Content Include="official_web\paywall.html" Condition="'$(Configuration)' == 'Debug'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="official_web\assets\wechat-qr.png" Condition="'$(Configuration)' == 'Debug'">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 仅引用 WinForms 程序集，不注入隐式 global using，避免与 WPF 类型冲突 -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3595.46" />
+    <PackageReference Include="MouseKeyHook" Version="5.7.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

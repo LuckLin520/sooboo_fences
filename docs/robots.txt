@@ -1,0 +1,18 @@
+# SooBoo Fences 官网 robots.txt
+User-agent: *
+Allow: /
+
+# AI 引擎（GEO：明确欢迎生成式引擎抓取）
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+# TODO: 域名确定后替换
+Sitemap: https://fences.sooboo.top/sitemap.xml

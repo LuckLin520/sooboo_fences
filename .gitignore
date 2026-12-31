@@ -1,0 +1,11 @@
+bin/
+obj/
+*.user
+.vs/
+publish/
+# 安装包产物（经 GitHub Release 分发，不进仓库）
+installer/output/
+# official_web 为独立子仓库（https://github.com/LuckLin520/sooboo_fences），不随主仓库提交
+official_web/
+# 助手工作目录
+.claude/

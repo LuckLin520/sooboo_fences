@@ -1,0 +1,4 @@
+# 官网部署的安装包目录（安装包经 GitHub Release 分发，不进仓库）
+download/
+Thumbs.db
+.DS_Store

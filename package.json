@@ -1,0 +1,10 @@
+{
+  "name": "sooboo-fences",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SooBoo Fences - Windows 桌面图标整理工具（发布脚本入口）",
+  "scripts": {
+    "release": "node scripts/release.mjs",
+    "release:dry": "node scripts/release.mjs --dry-run"
+  }
+}
